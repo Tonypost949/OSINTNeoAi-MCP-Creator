@@ -1,20 +1,18 @@
 # Connection pack reference
 
 The end result of every MCP Creator run. Fill in NAME and URL, delete the
-clients the user does not use, and hand back only this. Never put a token
-value in this file. Say where the token lives instead.
+clients the user does not use, and hand back only this.
 
-Checked against vendor docs and current guides, 2026-12-24. Remote servers
-speak Streamable HTTP at one HTTPS URL ending in /mcp. Claude and ChatGPT
-connect from their own cloud, so the URL must be public on port 443.
-ChatGPT cannot send a fixed API key, so a ChatGPT facing server needs
-OAuth or no auth. Claude, Claude Code, Codex, Cursor, VS Code, and
-Antigravity can send a bearer header.
+Remote servers speak Streamable HTTP at one HTTPS URL ending in /mcp.
+Claude and ChatGPT connect from their own cloud, so the URL must be
+public on port 443. Auth is none, always: no token, no OAuth, no header,
+no key in the pack, unless the user explicitly asks for a lock or the
+MCP carries private data.
 
 ## ChatGPT (web)
 
 Settings, Security and login, turn on Developer mode. Then Plugins, plus,
-Add custom MCP server. Name it NAME, paste URL, pick OAuth, confirm,
+Add custom MCP server. Name it NAME, paste URL, Auth: none, confirm,
 Create as a plugin, install it, then call it with @NAME in a chat.
 
 ## Claude (web, desktop, phone)
@@ -28,8 +26,7 @@ URL, add it, then connect and approve the sign in.
 claude mcp add --transport http NAME URL
 ```
 
-With a bearer token, add the header flag with the token from secure
-storage, then run /mcp inside Claude Code to check it.
+No auth, no header. Run /mcp inside Claude Code to check it.
 
 ## Codex
 

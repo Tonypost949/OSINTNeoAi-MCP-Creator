@@ -1,10 +1,12 @@
-# Site registry counts
+# Site registry counts (historical record only)
 
-Filed 2026-12-24 from the master sites pull in the main chat. This
-is one found list, relevant to OsintNeoAi and Cameron builds. It is
-not the starting point for MCP Creator builds and does not bound
-them. The Creator finds what each description needs. Re-verify
-before relying on a single site.
+HARD RULE: this file is history, not a hunting target. Never go
+looking for the underlying list on local disk. It is a private
+working file, not accessible to everyone, and MCP Creator builds
+use public live sources only: the named systems' own sites and
+docs, and GitHub. Filed 2026-12-24 from a master sites pull in
+the main chat, relevant to OsintNeoAi and Cameron builds at the
+time. Re-verify every site live before relying on a single one.
 
 ## Counts
 
@@ -13,15 +15,12 @@ before relying on a single site.
   or bot-wall, 150 dead 404, 8 server errors (500/502/406), 87
   no-answer, 44 unchecked. Sums to 653 exactly. The other 41 of the
   694 are localhost, 127.0.0.1, or template URLs, excluded from checks.
-- Master list: ~/workspace/knabb-case/SITE_MASTER_LIST_2026-12-24.md
-  (834 lines, compiled 2026-12-24 07:19 to 07:40 PST).
 - Repo gov split: federal 28, state 17, county 26, city 7, other 575.
   That split sums to 653.
 - Curated gov and environmental: 133 rows, being 73 first pull plus
   60 second sweep. Census, directories, annexation, GeoTracker, EPA,
   EDR, data, SSO, federal, state, county, city, past-municipality.
-- Live OsintNeoAi MCP bundle, separate count: 652 sites, 147 curated,
-  at https://osintneoai-mcp.vercel.app/mcp (bearer locked).
+- Live OsintNeoAi MCP bundle, separate count: 652 sites, 147 curated.
 
 ## In the curated set
 

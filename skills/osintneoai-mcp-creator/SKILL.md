@@ -20,8 +20,8 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 - Name the MCP from the description in lowercase hyphen form and keep that name identical in the server, the plugin, and the connection pack.
 - Name it by what it does, never by the example target. A deeds and contamination MCP for one address is property-deeds-and-contamination, not the address name, because the location is a tag that swaps. The example target lives in the defaults, not the name.
 - Write down the exact tools the description needs before building anything. A tool the description does not need does not get built.
-- Find the sources the description needs, fresh each build. It finds the list, it finds what is needed. No particular list is the starting point, and no saved registry bounds the search.
-- Use a saved list only when the search itself turns it up as relevant to the target, the way the OsintNeoAi site registry is relevant to an OsintNeoAi or Cameron build. A found list is one source among others, checked live like the rest, never the fence around the build.
+- Find the sources the description needs, fresh each build, from public live sources anyone can reach: the named systems' own public sites and developer docs, and GitHub. No particular list is the starting point, and no saved registry bounds the search.
+- HARD RULE, no exceptions: never go hunting around the local disk for a master list, registry file, or saved site list. Those are one machine's private working files, not accessible to everyone, and looking for them wastes the whole build. The references/site-registry.md in this skill is historical counts only. If a source is not public and reachable by anyone, it does not go in the MCP.
 - Ask one short question only when a missing choice changes the tools, the data, or who may connect. Otherwise build.
 
 ## Build on interchangeable tags, not hard coded targets
@@ -63,7 +63,7 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 
 - Treat any GitHub repo, website, tool, dataset, or plain thing the user or anyone brings up as MCP material. This comes up constantly, so the route is automatic and needs no special order.
 - Use the plain test. If it can be found in a Google search, reached online, or reached remotely, it can be made into an MCP. That is the point. Searchable and reachable means wrappable, with the route ladder below deciding how.
-- Inspect a repo first with `~/workspace/custom-skills/osintneoai_mcp_creator/scripts/inspect_github.py`. It reads the public GitHub API and returns the route verdict plus a ready tools file.
+- Inspect a repo first with `scripts/inspect_github.py` in this skill's own folder. It reads the public GitHub API and returns the route verdict plus a ready tools file.
 - Follow the verdict in order. Use the existing MCP when the repo ships one. Wrap the API when the repo documents one or carries an OpenAPI spec. Wrap the CLI when the repo ships code, vetted first and installed isolated, run local or remote behind MCP tools. Wrap the repo data when the repo is documents or a dataset, with search, tree, file, and readme tools.
 - Vet before running any repo code. Read the install scripts and manifests, check what the code reads and sends, pin the commit verified, and never run unvetted code on a public endpoint.
 - Apply the same ladder to anything else brought up. A website gets its official MCP, its API, or a created wrapper. A dataset gets search and read tools. A document set gets search and fetch tools with the tags on top.
@@ -71,7 +71,7 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 
 ## Create the MCP when none exists
 
-- Run the generator at `~/workspace/custom-skills/osintneoai_mcp_creator/scripts/make_mcp.py` with the name, the description, and the source website or GitHub URL.
+- Run the generator at `scripts/make_mcp.py` in this skill's own folder with the name, the description, and the source website or GitHub URL.
 - Give the generator a tools file when the description names specific tools. Each tool carries a name, a plain description, an input schema, and one handler.
 - Prefer a documented public API handler over scraping a page. Scrape only public pages and keep the fetched text bounded.
 - Keep the server stateless Streamable HTTP at one `/mcp` path. Do not build the retired SSE transport for a new server.
@@ -97,11 +97,11 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 - Fix and retest in the same run when a test fails. Report a tool as working only after its live call returns real data.
 - Mark any tool you could not run live as untested in the connection pack, with the exact step that settles it.
 
-## Enhance from GitHub and Google, last step before the pack
+## Enhance from GitHub and official docs, last step before the pack
 
 - After the MCP is built and verified, and before handing back the pack, run one enhancement pass. This is the final step of every build, every time.
 - Search GitHub for the request: the description words, the tool names, the source sites and systems named in it. Look for existing integrations, scrapers, API clients, datasets, and official MCPs that cover any part of the description better than what was just built.
-- Search Google (the public web) for the same request: the description, each named system plus records or API, and the portal patterns the build relies on. Look for better endpoints, documented APIs, fuller registries, and newer sources.
+- Then check each named system's own official site and developer documentation for the same request: documented APIs, public portal patterns, official MCPs. Search engines are noisy and their snippets are never a source of truth: use them at most to find a lead, then verify on the official page itself before anything goes in. Never scrape search-result pages as a data source in the built MCP, and never go looking for saved lists on local disk (see the hard rule above).
 - Fold in whatever genuinely enhances the MCP: add the tool, swap in the documented API over a scrape, add the source card, fix a wrong endpoint. Keep the same name, same tags, same pack shape. Do not add tools the description does not need just because they exist.
 - Retest anything changed the same way as the verify step, live call included, before it goes in the pack. Mark anything found but not folded in as a named gap with its settling step.
 - One line in the summary names what the pass found and what it changed, or that it found nothing better. Then hand back the pack.
@@ -121,9 +121,9 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 ## Available connectors
 
 - Any public HTTPS host for deploying the generated server (its own machine, a VPS, Docker, or any open source runtime). No vendor connector is required and none is assumed; deploy is plain server.py or the shipped Dockerfile behind TLS on port 443.
-- [GitHub](/opt/hatch/connectors/github/CONNECTOR.md) for reading a source repo and finding its official MCP or API.
+- GitHub (public API and web) for reading a source repo and finding its official MCP or API.
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- If nothing here fits, look for a maintained public API or MCP server on GitHub and the vendor's own developer docs, or build a custom connector. Public and reachable by anyone, or it does not go in.
 
 ## Websites
 

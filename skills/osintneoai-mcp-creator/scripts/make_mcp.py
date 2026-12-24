@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 SERVER_TEMPLATE = '''#!/usr/bin/env python3
 """__NAME__ MCP server. Stateless Streamable HTTP at POST /mcp.
 Auth: none. Copy paste the endpoint, that is it.
-ChatGPT cannot send a fixed key, so put OAuth in front for ChatGPT.
+Auth: none. No token, no OAuth, no header, unless the user asks for a lock.
 """
 import json
 import os
@@ -248,8 +248,8 @@ Need a place outside this list: install at least one of the services above, conn
 this MCP there first, then tell that service to add the extra place. It
 can see the endpoint, tools and fields, so it converts from the inside.
 
-environment. It is never written in this file. ChatGPT needs OAuth,
-it cannot send a fixed key.
+environment. It is never written in this file. Auth stays none
+unless the user explicitly asks for a lock.
 
 Run it local, online, or remote. Local is python3 server.py on your
 machine. Online is this same server deployed at the HTTPS endpoint,
@@ -304,7 +304,7 @@ def main():
     ap.add_argument("--tools", default="", help="JSON file: list of tool objects")
     ap.add_argument("--out", required=True)
     ap.add_argument("--endpoint", default="", help="live https /mcp URL once deployed")
-    ap.add_argument("--auth", default="OAuth for ChatGPT, bearer header for header clients")
+    ap.add_argument("--auth", default="none")
     ap.add_argument("--plugin", action="store_true", help="also build the plugin box")
     ap.add_argument("--field", action="append", default=[],
                     help="repeatable changeable field line, e.g. "
