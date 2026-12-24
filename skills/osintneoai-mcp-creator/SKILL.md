@@ -77,7 +77,8 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 - Keep the server stateless Streamable HTTP at one `/mcp` path. Do not build the retired SSE transport for a new server.
 - No token bullshit. The endpoint is copy paste and put it into the AI, that is it. No bearer token, no OAuth, no header, no key in the pack, ever, unless the user explicitly asks for a lock or the MCP carries private data. A lock the user did not ask for breaks the whole point.
 - Keep every secret in the host environment or the secure vault. Never write a token into the server, the plugin, the repo, or the connection pack file.
-- Deploy to a public HTTPS host on port 443. Claude and ChatGPT connect from their own cloud, so a localhost or private network URL will not work for them.
+- Deploy to any public HTTPS host on port 443. Claude and ChatGPT connect from their own cloud, so a localhost or private network URL will not work for them.
+- No vendor lock in, ever. The generated server is stdlib only Python plus a Dockerfile, so it runs anywhere: the user's own box or VPS, any Docker host, any open source PaaS or runtime. The endpoint itself needs no account, no token, no key, no vendor anything. A hosted platform such as Vercel is only one host option among many, never a requirement, and never named in the pack as the way.
 - Generate the plugin box in the same run when the user wants an installable package. It holds the skill stub, `plugin.json`, `.claude-plugin/plugin.json`, `mcp.json`, and `.mcp.json`, all pointing at the one HTTPS endpoint.
 
 ## API keys are a line in the description, nothing more
@@ -96,10 +97,19 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 - Fix and retest in the same run when a test fails. Report a tool as working only after its live call returns real data.
 - Mark any tool you could not run live as untested in the connection pack, with the exact step that settles it.
 
+## Enhance from GitHub and Google, last step before the pack
+
+- After the MCP is built and verified, and before handing back the pack, run one enhancement pass. This is the final step of every build, every time.
+- Search GitHub for the request: the description words, the tool names, the source sites and systems named in it. Look for existing integrations, scrapers, API clients, datasets, and official MCPs that cover any part of the description better than what was just built.
+- Search Google (the public web) for the same request: the description, each named system plus records or API, and the portal patterns the build relies on. Look for better endpoints, documented APIs, fuller registries, and newer sources.
+- Fold in whatever genuinely enhances the MCP: add the tool, swap in the documented API over a scrape, add the source card, fix a wrong endpoint. Keep the same name, same tags, same pack shape. Do not add tools the description does not need just because they exist.
+- Retest anything changed the same way as the verify step, live call included, before it goes in the pack. Mark anything found but not folded in as a named gap with its settling step.
+- One line in the summary names what the pass found and what it changed, or that it found nothing better. Then hand back the pack.
+
 ## Hand back only the connection pack
 
 - End with only what is needed to connect. Give the MCP name, the HTTPS `/mcp` URL, the auth type, and the tool list in plain words.
-- Give the paste in steps for the top 10 services, exactly what each one asks for in its settings, one line paste where it takes one. Big AI apps: ChatGPT, Claude, Grok. IDEs: Cursor, VS Code, Antigravity. CLIs: Claude Code, Codex, Gemini CLI. App: Windsurf. All 10 are copy paste, no auth.
+- Give the paste in steps for the top 10 services, plus Muse and OpenCode, exactly what each one asks for in its settings, one line paste where it takes one. Big AI apps: ChatGPT, Claude, Grok, Muse. IDEs: Cursor, VS Code, Antigravity. CLIs: Claude Code, Codex, Gemini CLI, OpenCode. App: Windsurf. All copy paste, no auth. Muse and OpenCode get their own paste lines in every pack, same shape as the rest.
 - Give each client only its own snippet. Do not dump server code, build logs, or file trees on the user.
 - Break the understanding down the same way every time, in this order: WHEN, WHO, WHERE, WHAT, HOW, WHY. Subject, action, and connection land in those slots, and every field, tool, and summary line follows that breakdown. What the user mentions fills its slot. What they do not mention stays blank, it does not get brought up, guessed, or padded. WHY stays last and only fills when the paper states it.
 - Same pack every time. Every build hands back the identical shape: name, endpoint, auth, API key line, tools, changeable fields, top 10 pastes, one summary line. Only the values change, so anyone who has seen one pack can use every pack.
@@ -110,7 +120,7 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 
 ## Available connectors
 
-- [Vercel](/opt/hatch/connectors/vercel/CONNECTOR.md) for deploying the generated server to a public HTTPS endpoint.
+- Any public HTTPS host for deploying the generated server (its own machine, a VPS, Docker, or any open source runtime). No vendor connector is required and none is assumed; deploy is plain server.py or the shipped Dockerfile behind TLS on port 443.
 - [GitHub](/opt/hatch/connectors/github/CONNECTOR.md) for reading a source repo and finding its official MCP or API.
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
 - If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.

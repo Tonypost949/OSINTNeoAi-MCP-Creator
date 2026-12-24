@@ -153,7 +153,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, reply)
 
 
-# Vercel python functions look for a handler class.
+# Serverless python hosts look for a handler class; plain hosts use __main__.
 handler = Handler
 
 if __name__ == "__main__":
@@ -183,7 +183,7 @@ Fields you can change. Type a new value for any of them, the same MCP reuses its
 {fields}
 Want any field changed? Say the field and the new value.
 
-That is all you need. Link it up, top 10 services, exact paste for each.
+That is all you need. Link it up, top 10 services plus Muse and OpenCode, exact paste for each.
 Copy paste, that is it. No token, no key, no OAuth, no header.
 
 ## 1. ChatGPT (big AI app)
@@ -227,6 +227,15 @@ gemini mcp add --transport http {name} {endpoint}
 {{"mcpServers": {{"{name}": {{"serverUrl": "{endpoint}"}}}}}}
 Then refresh MCP servers in Cascade settings.
 
+## 11. Muse (big AI app)
+Add a custom connector / MCP server in Muse with the name and
+this URL: {endpoint}. Auth: none.
+
+## 12. OpenCode (CLI / IDE)
+In opencode.json under "mcp":
+{{"{name}": {{"type": "remote", "url": "{endpoint}", "enabled": true}}}}
+No auth, no key.
+
 ## Convert to anything else
 Same pack every time, only the values change. This endpoint describes
 itself, tools/list is its menu, so opening it in any service above shows
@@ -235,7 +244,7 @@ URL with the same auth, no rebuild. Local stdio only client: bridge it,
 npx -y mcp-remote {endpoint}.
 REST only client: thin gateway over the same tools. Want your own custom
 stuff added, a source, a tool, a field: say it in the description line.
-Need a place outside the top 10: install at least one of the 10, connect
+Need a place outside this list: install at least one of the services above, connect
 this MCP there first, then tell that service to add the extra place. It
 can see the endpoint, tools and fields, so it converts from the inside.
 
@@ -243,7 +252,9 @@ environment. It is never written in this file. ChatGPT needs OAuth,
 it cannot send a fixed key.
 
 Run it local, online, or remote. Local is python3 server.py on your
-machine. Online is this same server deployed at the HTTPS endpoint.
+machine. Online is this same server deployed at the HTTPS endpoint,
+on any public HTTPS host at all (own machine, VPS, Docker, any open
+source runtime). No vendor, no account, no key required by design.
 Remote is this server on your machine reached through a secure tunnel
 or private network name. Search switches are yes or no per place:
 public sites, Google web, GitHub, and code search default yes. Local
