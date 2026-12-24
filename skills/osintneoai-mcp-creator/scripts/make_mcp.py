@@ -338,8 +338,9 @@ def main():
     write(os.path.join(out, "server.py"), server)
     write(os.path.join(out, "api", "mcp.py"), server)
     write(os.path.join(out, "tools.json"), json.dumps(tools, indent=2) + "\n")
-    write(os.path.join(out, "vercel.json"), json.dumps(
-        {"rewrites": [{"source": "/mcp", "destination": "/api/mcp"}]}, indent=2) + "\n")
+    # No vendor host config is generated. server.py + Dockerfile run on any
+    # public HTTPS host; a host-specific rewrite (e.g. /mcp -> /api/mcp) is
+    # that host's one-line config at deploy time, never baked into the MCP.
     write(os.path.join(out, "Dockerfile"),
           "FROM python:3.12-slim\nWORKDIR /app\nCOPY server.py .\n"
           "ENV PORT=8000\nEXPOSE 8000\nCMD [\"python3\", \"server.py\"]\n")

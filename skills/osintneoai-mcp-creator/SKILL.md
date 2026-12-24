@@ -72,6 +72,7 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 ## Create the MCP when none exists
 
 - Run the generator at `scripts/make_mcp.py` in this skill's own folder with the name, the description, and the source website or GitHub URL.
+- HARD RULE: always run the generator. Never hand-write the server, CONNECT.md, or plugin files by copying templates out of the script. Hand-copying ships unsubstituted placeholders like `__NAME__` and default-only tools, and that output is garbage, not an MCP. If the generator cannot run, stop and say so plainly instead of improvising files.
 - Give the generator a tools file when the description names specific tools. Each tool carries a name, a plain description, an input schema, and one handler.
 - Prefer a documented public API handler over scraping a page. Scrape only public pages and keep the fetched text bounded.
 - Keep the server stateless Streamable HTTP at one `/mcp` path. Do not build the retired SSE transport for a new server.
@@ -90,7 +91,8 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 
 ## Verify before calling it done
 
-- Test the local server first with initialize, tools/list, and one real tools/call for every tool.
+- Before any test passes, prove the output is real generated output: no `__NAME__`, `__DESCRIPTION__`, `__SOURCE_URL__`, or `__TOOLS__` placeholders anywhere in the generated files, and the tools/list count equals the tools file count. Default-only tools (describe/fetch) when the description named real tools means the build failed. Fix and rerun the generator, never patch around it by hand.
+- Test the local server first with initialize, tools/list, and one real tools/call for every tool. On Windows the interpreter is `python`, not `python3` (python3 may be a broken shim); use whichever actually runs, hidden, no visible window.
 - Test it the way the user will use it. A plain call with no token, no header, nothing but the endpoint must pass.
 - Test the live HTTPS endpoint the same way after deploy. A deploy receipt alone is not proof.
 - Fix and retest in the same run when a test fails. Report a tool as working only after its live call returns real data.
