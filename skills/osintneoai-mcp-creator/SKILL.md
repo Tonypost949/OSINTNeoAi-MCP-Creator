@@ -21,7 +21,7 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 - Name it by what it does, never by the example target. A deeds and contamination MCP for one address is property-deeds-and-contamination, not the address name, because the location is a tag that swaps. The example target lives in the defaults, not the name.
 - Write down the exact tools the description needs before building anything. A tool the description does not need does not get built.
 - Find the sources the description needs, fresh each build, from public live sources anyone can reach: the named systems' own public sites and developer docs, and GitHub. No particular list is the starting point, and no saved registry bounds the search.
-- HARD RULE, no exceptions: never go hunting around the local disk for a master list, registry file, or saved site list. Those are one machine's private working files, not accessible to everyone, and looking for them wastes the whole build. The references/site-registry.md in this skill is historical counts only. If a source is not public and reachable by anyone, it does not go in the MCP.
+- HARD RULE, no exceptions: everything public, or it does not go in. Never go hunting around the local disk for a master list, registry file, or saved site list. Those are one machine's private working files, not accessible to everyone, and looking for them wastes the whole build. If the Creator wants to pull from a list, that list must live on GitHub in a public repo where anyone can get it. The references/site-registry.md in this skill is historical counts only. If a source is not public and reachable by anyone, it does not go in the MCP.
 - Ask one short question only when a missing choice changes the tools, the data, or who may connect. Otherwise build.
 
 ## Build on interchangeable tags, not hard coded targets
@@ -81,12 +81,11 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 - No vendor lock in, ever. The generated server is stdlib only Python plus a Dockerfile, so it runs anywhere: the user's own box or VPS, any Docker host, any open source PaaS or runtime. The endpoint itself needs no account, no token, no key, no vendor anything. A hosted platform such as Vercel is only one host option among many, never a requirement, and never named in the pack as the way.
 - Generate the plugin box in the same run when the user wants an installable package. It holds the skill stub, `plugin.json`, `.claude-plugin/plugin.json`, `mcp.json`, and `.mcp.json`, all pointing at the one HTTPS endpoint.
 
-## API keys are a line in the description, nothing more
+## No API keys. Completely open, copy paste, done
 
-- Read an API key need straight off the description line. Anyone who wants to know writes it in, in plain words, like API key for GitHub, before or after the MCP is created, and the answer comes back in the same place.
-- State the key facts in the connection pack and the summary. Which service, required or optional or none, free or paid or login, and whether a key already held is wired in through the host environment or secure vault.
-- Never ask anyone to create an account, create a key, or add a key. That is not what this is. No signup step, no key homework, no setup maze in the output.
-- Build and hand back the MCP either way. Tools that need no key work. A tool that needs a key nobody holds is named in the pack as needing that key, and the rest of the MCP still connects and runs.
+- No API keys, no accounts, no tokens, none of that, ever, in anything this Creator makes right now. That is not what is being built. Enhancements around keys are a later decision, not part of this build.
+- Every tool must work keyless against public sources. If a source needs a key, a login, or an account, that tool does not get built in this run; it is named as a gap with its settling step, and the rest of the MCP still ships complete.
+- The pack states it in one line: API keys: none needed. When it is done, it is done. Copy paste the URL into the AI, that is it.
 - Keep the whole exchange to the one line in and the connection pack out. Tell it what you want, and the other side is literally what it takes to connect to the top AI sources.
 
 ## Verify before calling it done
@@ -97,11 +96,11 @@ description: Turn any description, website, or GitHub URL into a custom HTTPS MC
 - Fix and retest in the same run when a test fails. Report a tool as working only after its live call returns real data.
 - Mark any tool you could not run live as untested in the connection pack, with the exact step that settles it.
 
-## Enhance from GitHub and official docs, last step before the pack
+## Enhance from GitHub and Google, LAST, after the normal build is done
 
-- After the MCP is built and verified, and before handing back the pack, run one enhancement pass. This is the final step of every build, every time.
-- Search GitHub for the request: the description words, the tool names, the source sites and systems named in it. Look for existing integrations, scrapers, API clients, datasets, and official MCPs that cover any part of the description better than what was just built.
-- Then check each named system's own official site and developer documentation for the same request: documented APIs, public portal patterns, official MCPs. Search engines are noisy and their snippets are never a source of truth: use them at most to find a lead, then verify on the official page itself before anything goes in. Never scrape search-result pages as a data source in the built MCP, and never go looking for saved lists on local disk (see the hard rule above).
+- Order is the whole point, and it is fixed: first do what the Creator normally does. Build the MCP from the description, the named systems' known public patterns, and the generator. Verify it live. Only after that is done, run this pass. Never start a build here. Never start with a list hunt. A build that opens with searching instead of building is wrong, every time.
+- Step one, GitHub: search GitHub for the request: the description words, the tool names, the source sites and systems named in it. Look for existing integrations, API clients, datasets, public lists, and official MCPs that cover any part of the description better than what was just built. Any list worth pulling from lives in a public GitHub repo (see the hard rule above).
+- Step two, Google: go through Google for the same request: the description, each named system plus records or API, and the portal patterns the build relies on, then verify every lead on that system's own official site or developer documentation. Search engines are noisy and their snippets are never a source of truth: a snippet proves nothing, the official page does. Never scrape search-result pages as a data source in the built MCP.
 - Fold in whatever genuinely enhances the MCP: add the tool, swap in the documented API over a scrape, add the source card, fix a wrong endpoint. Keep the same name, same tags, same pack shape. Do not add tools the description does not need just because they exist.
 - Retest anything changed the same way as the verify step, live call included, before it goes in the pack. Mark anything found but not folded in as a named gap with its settling step.
 - One line in the summary names what the pass found and what it changed, or that it found nothing better. Then hand back the pack.
